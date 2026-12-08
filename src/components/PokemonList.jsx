@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getPokemon } from "../api/api";
+import { Link } from "react-router-dom";
 
 function extractIdFromUrl(pokemonUrl, fallbackIndex) {
   const match = pokemonUrl?.match(/\/(\d+)\/?$/);
@@ -53,15 +54,21 @@ function PokemonList() {
   }
 
   return (
-    <div className="pokedex-grid">
-      {pokemons.map((pokemon) => (
-        <article key={pokemon.id} className="pokemon-card">
-          <img src={pokemon.image} alt={pokemon.name} loading="lazy" />
-          <p>{pokemon.number}</p>
-          <h2>{pokemon.name}</h2>
-        </article>
-      ))}
+    <div>
+        <h1>Pokédex</h1>
+        <div className="pokedex-grid">
+            {pokemons.map((pokemon) => (
+                <Link className="pokemon-card" key={pokemon.id} to={`/pokemon/${pokemon.name.toLowerCase()}`}>
+                    <img src={pokemon.image} alt={pokemon.name} loading="lazy" />
+                    <p>{pokemon.number}</p>
+                    <h2>{pokemon.name}</h2>
+                </Link>
+                
+            ))}
+        </div>
+
     </div>
+
   );
 }
 
