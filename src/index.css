@@ -1,15 +1,22 @@
 :root {
   --text: #6b6375;
   --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
+  --bg: #f6f5fa;
+  --border: rgba(15, 23, 42, 0.12);
+  --code-bg: rgba(255, 255, 255, 0.55);
   --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --accent-bg: rgba(170, 59, 255, 0.12);
+  --accent-border: rgba(170, 59, 255, 0.45);
+  --social-bg: rgba(255, 255, 255, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.14);
+  --glass-rim-light: rgba(255, 255, 255, 0.85);
+  --glass-rim-dark: rgba(255, 255, 255, 0.15);
+  --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    0 12px 28px rgba(15, 23, 42, 0.1),
+    inset 0 1px 1px var(--glass-highlight);
 
   --sans: system-ui, "Segoe UI", Roboto, sans-serif;
   --heading: system-ui, "Segoe UI", Roboto, sans-serif;
@@ -32,17 +39,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
+    --text: #cbd5e1;
+    --text-h: #f8fafc;
+    --bg: #07080c;
+    --border: rgba(255, 255, 255, 0.12);
+    --code-bg: rgba(255, 255, 255, 0.08);
     --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
+    --accent-bg: rgba(192, 132, 252, 0.16);
+    --accent-border: rgba(192, 132, 252, 0.45);
+    --social-bg: rgba(255, 255, 255, 0.06);
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-rim-light: rgba(255, 255, 255, 0.6);
+    --glass-rim-dark: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-highlight: rgba(255, 255, 255, 0.35);
     --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+      0 14px 32px rgba(0, 0, 0, 0.65),
+      inset 0 1px 1px var(--glass-highlight),
+      inset 0 -8px 18px rgba(0, 0, 0, 0.35);
   }
 
   #social .button-icon {
@@ -52,6 +67,14 @@
 
 body {
   margin: 0;
+  min-height: 100svh;
+  background-color: #0b0b14;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 12% 18%, rgba(168, 85, 247, 0.5), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 12%, rgba(56, 189, 248, 0.45), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 75% 70%, rgba(236, 72, 153, 0.4), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 20% 85%, rgba(250, 204, 21, 0.25), transparent 70%);
+  background-attachment: fixed;
 }
 
 #root {
@@ -64,6 +87,7 @@ body {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.015);
 }
 
 h1,
@@ -82,6 +106,7 @@ h1 {
     margin: 20px 0;
   }
 }
+
 h2 {
   font-size: 24px;
   line-height: 118%;
@@ -91,6 +116,7 @@ h2 {
     font-size: 20px;
   }
 }
+
 p {
   margin: 0;
 }
@@ -99,7 +125,7 @@ code,
 .counter {
   font-family: var(--mono);
   display: inline-flex;
-  border-radius: 4px;
+  border-radius: 6px;
   color: var(--text-h);
 }
 
@@ -108,4 +134,7 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
