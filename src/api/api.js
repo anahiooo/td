@@ -1,4 +1,4 @@
-const url = import.meta.env.VITE_API_URL;
+const url = "https://pokeapi.co/api/v2";
 
 export function getPokemon(limit = 151, offset = 0) {
   const endpoint = url.endsWith("/pokemon") ? url : `${url}/pokemon`;
