@@ -1,3 +1,6 @@
+/* ============================================================
+   GRILLE
+   ============================================================ */
 .pokedex-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -5,11 +8,18 @@
   padding: 18px;
   max-width: 1100px;
   margin: 0 auto;
+  perspective: 900px;
 }
 
+/* ============================================================
+   CARTE POKÉMON (liquid glass + shiny)
+   ============================================================ */
 .pokemon-card {
   --mx: 30%;
   --my: 15%;
+  --rx: 0deg;
+  --ry: 0deg;
+
   position: relative;
   isolation: isolate;
   display: flex;
@@ -18,9 +28,26 @@
   text-align: center;
   padding: 14px 8px;
   border-radius: 28px;
+  will-change: transform;
 
-  /* quasi aucune teinte */
-  background: rgba(255, 255, 255, 0.05);
+  background:
+    /* balayage de brillance (animé au survol) */
+    linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.55) 48%,
+        rgba(255, 255, 255, 0.15) 52%,
+        transparent 65%
+      )
+      100% 0 / 300% 100% no-repeat,
+    /* gloss courbe en haut de la vitre */
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.06) 38%,
+      transparent 40%
+    ),
+    /* quasi aucune teinte */ rgba(255, 255, 255, 0.05);
 
   /* fallback (Firefox / Safari) */
   backdrop-filter: blur(6px) saturate(190%) brightness(1.12);
@@ -35,7 +62,11 @@
     inset 0 0 24px 4px rgba(255, 255, 255, 0.08),
     0 8px 30px rgba(0, 0, 0, 0.25);
 
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  /* retour "ressort" quand la souris quitte la carte */
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-position 0.9s ease;
 }
 
 /* reflet qui suit le pointeur */
@@ -46,29 +77,39 @@
   border-radius: inherit;
   background: radial-gradient(
     circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.4),
-    transparent 50%
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0.15) 30%,
+    transparent 55%
   );
-  opacity: 0.35;
+  opacity: 0.4;
   transition: opacity 0.3s;
   pointer-events: none;
   z-index: 0;
 }
 
-/* liseré dégradé */
+/* liseré irisé (bord du verre) */
 .pokemon-card::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1.5px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 255, 255, 0) 35%,
-    rgba(255, 255, 255, 0) 65%,
-    rgba(255, 255, 255, 0.7)
-  );
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 1),
+      rgba(255, 255, 255, 0) 35%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.8)
+    ),
+    conic-gradient(
+      from 200deg,
+      rgba(255, 120, 200, 0.6),
+      rgba(120, 200, 255, 0.6),
+      rgba(160, 255, 200, 0.6),
+      rgba(255, 220, 120, 0.6),
+      rgba(255, 120, 200, 0.6)
+    );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -78,9 +119,25 @@
   z-index: 2;
 }
 
-.pokemon-card:hover { transform: translateY(-5px) scale(1.05); }
-.pokemon-card:hover::before { opacity: 0.9; }
-.pokemon-card:active { transform: scale(0.97); }
+.pokemon-card:hover {
+  background-position:
+    0% 0,
+    0 0,
+    0 0;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px) scale(1.05);
+  /* suivi de la souris réactif pendant le survol */
+  transition:
+    transform 0.12s ease-out,
+    background-position 0.9s ease;
+}
+
+.pokemon-card:hover::before {
+  opacity: 1;
+}
+
+.pokemon-card:active {
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(0.97);
+}
 
 .pokemon-card img {
   position: relative;
@@ -99,9 +156,22 @@
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
-.pokemon-card p  { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; opacity: 0.85; }
-.pokemon-card h2 { margin: 2px 0 0; font-size: 0.95rem; font-weight: 700; }
 
+.pokemon-card p {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.pokemon-card h2 {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* pas de couleur / soulignement de lien */
 .pokemon-card,
 .pokemon-card:link,
 .pokemon-card:visited,
@@ -111,9 +181,13 @@
   text-decoration: none;
 }
 
+/* ============================================================
+   BOUTON (liquid glass + shiny, version compacte)
+   ============================================================ */
 .back-button {
   --mx: 30%;
   --my: 15%;
+
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -132,7 +206,22 @@
   text-decoration: none;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 
-  background: rgba(255, 255, 255, 0.05);
+  background:
+    linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.55) 48%,
+        rgba(255, 255, 255, 0.15) 52%,
+        transparent 65%
+      )
+      100% 0 / 300% 100% no-repeat,
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.06) 38%,
+      transparent 40%
+    ),
+    rgba(255, 255, 255, 0.05);
 
   /* fallback (Firefox / Safari) */
   backdrop-filter: blur(6px) saturate(190%) brightness(1.12);
@@ -146,7 +235,9 @@
     inset 0 0 14px 2px rgba(255, 255, 255, 0.08),
     0 6px 20px rgba(0, 0, 0, 0.25);
 
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-position 0.9s ease;
 }
 
 .back-button:link,
@@ -165,29 +256,39 @@
   border-radius: inherit;
   background: radial-gradient(
     circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.4),
-    transparent 50%
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0.15) 30%,
+    transparent 55%
   );
-  opacity: 0.35;
+  opacity: 0.4;
   transition: opacity 0.3s;
   pointer-events: none;
   z-index: -1;
 }
 
-/* liseré dégradé */
+/* liseré irisé */
 .back-button::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1.5px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 255, 255, 0) 35%,
-    rgba(255, 255, 255, 0) 65%,
-    rgba(255, 255, 255, 0.7)
-  );
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 1),
+      rgba(255, 255, 255, 0) 35%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.8)
+    ),
+    conic-gradient(
+      from 200deg,
+      rgba(255, 120, 200, 0.6),
+      rgba(120, 200, 255, 0.6),
+      rgba(160, 255, 200, 0.6),
+      rgba(255, 220, 120, 0.6),
+      rgba(255, 120, 200, 0.6)
+    );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -196,10 +297,25 @@
   pointer-events: none;
 }
 
-.back-button:hover { transform: translateY(-2px) scale(1.06); }
-.back-button:hover::before { opacity: 0.9; }
-.back-button:active { transform: scale(0.96); }
+.back-button:hover {
+  background-position:
+    0% 0,
+    0 0,
+    0 0;
+  transform: translateY(-2px) scale(1.06);
+}
 
+.back-button:hover::before {
+  opacity: 1;
+}
+
+.back-button:active {
+  transform: scale(0.96);
+}
+
+/* ============================================================
+   PAGES / LAYOUT
+   ============================================================ */
 .pokemon-detail {
   max-width: 600px;
   margin: 0 auto;
@@ -220,12 +336,6 @@
   margin: 18px 0;
 }
 
-.back-button.is-disabled {
-  opacity: 0.35;
-  pointer-events: none;
-  cursor: default;
-}
-
 .app-header {
   display: flex;
   justify-content: flex-end;
@@ -234,6 +344,9 @@
   margin: 0 auto;
 }
 
+/* ============================================================
+   ÉQUIPE
+   ============================================================ */
 .team-member {
   display: flex;
   flex-direction: column;
@@ -250,7 +363,36 @@
   opacity: 0.8;
 }
 
+/* ============================================================
+   ÉTATS DÉSACTIVÉS
+   ============================================================ */
+.back-button.is-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+  cursor: default;
+}
+
 button.back-button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+/* ============================================================
+   ACCESSIBILITÉ : moins de mouvement
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .pokemon-card,
+  .pokemon-card:hover,
+  .pokemon-card:active,
+  .back-button,
+  .back-button:hover,
+  .back-button:active {
+    transform: none;
+    transition: none;
+  }
+
+  .pokemon-card::before,
+  .back-button::before {
+    transition: none;
+  }
 }

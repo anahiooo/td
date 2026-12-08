@@ -1,22 +1,12 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #f6f5fa;
-  --border: rgba(15, 23, 42, 0.12);
-  --code-bg: rgba(255, 255, 255, 0.55);
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.12);
-  --accent-border: rgba(170, 59, 255, 0.45);
-  --social-bg: rgba(255, 255, 255, 0.5);
-  --glass-bg: rgba(255, 255, 255, 0.14);
-  --glass-rim-light: rgba(255, 255, 255, 0.85);
-  --glass-rim-dark: rgba(255, 255, 255, 0.15);
-  --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
-  --glass-border: rgba(255, 255, 255, 0.75);
-  --glass-highlight: rgba(255, 255, 255, 0.85);
-  --shadow:
-    0 12px 28px rgba(15, 23, 42, 0.1),
-    inset 0 1px 1px var(--glass-highlight);
+  --text: #cbd5e1;
+  --text-h: #f8fafc;
+  --bg: #0b0b14;
+  --border: rgba(255, 255, 255, 0.12);
+  --code-bg: rgba(255, 255, 255, 0.08);
+  --accent: #c084fc;
+  --accent-bg: rgba(192, 132, 252, 0.16);
+  --accent-border: rgba(192, 132, 252, 0.45);
 
   --sans: system-ui, "Segoe UI", Roboto, sans-serif;
   --heading: system-ui, "Segoe UI", Roboto, sans-serif;
@@ -24,7 +14,7 @@
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
+  color-scheme: dark;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -37,43 +27,31 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #cbd5e1;
-    --text-h: #f8fafc;
-    --bg: #07080c;
-    --border: rgba(255, 255, 255, 0.12);
-    --code-bg: rgba(255, 255, 255, 0.08);
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.16);
-    --accent-border: rgba(192, 132, 252, 0.45);
-    --social-bg: rgba(255, 255, 255, 0.06);
-    --glass-bg: rgba(255, 255, 255, 0.07);
-    --glass-rim-light: rgba(255, 255, 255, 0.6);
-    --glass-rim-dark: rgba(255, 255, 255, 0.08);
-    --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    --glass-border: rgba(255, 255, 255, 0.2);
-    --glass-highlight: rgba(255, 255, 255, 0.35);
-    --shadow:
-      0 14px 32px rgba(0, 0, 0, 0.65),
-      inset 0 1px 1px var(--glass-highlight),
-      inset 0 -8px 18px rgba(0, 0, 0, 0.35);
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
 body {
   margin: 0;
   min-height: 100svh;
-  background-color: #0b0b14;
+  background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 60% 50% at 12% 18%, rgba(168, 85, 247, 0.5), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 88% 12%, rgba(56, 189, 248, 0.45), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 75% 70%, rgba(236, 72, 153, 0.4), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 20% 85%, rgba(250, 204, 21, 0.25), transparent 70%);
+    radial-gradient(
+      ellipse 60% 50% at 12% 18%,
+      rgba(168, 85, 247, 0.5),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 88% 12%,
+      rgba(56, 189, 248, 0.45),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 75% 70%,
+      rgba(236, 72, 153, 0.4),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 20% 85%,
+      rgba(250, 204, 21, 0.25),
+      transparent 70%
+    );
   background-attachment: fixed;
 }
 
