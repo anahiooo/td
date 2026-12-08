@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import url from "../api/api";
 import BackButton from "../components/BackButton";
 import PokemonNav from "../components/PokemonNav";
+import TeamButton from "../components/TeamButton";
 
 function PokemonDetail() {
   const { name } = useParams();
@@ -69,6 +70,7 @@ function PokemonDetail() {
         <strong>Taille :</strong> {pokemon.height / 10} m |{" "}
         <strong>Poids :</strong> {pokemon.weight / 10} kg
       </div>
+      <TeamButton pokemon={pokemon} />
       <PokemonNav currentId={pokemon.id} />
       <BackButton />
 
